@@ -22,6 +22,7 @@ A delivery platform is more than a collection of CRUD endpoints. It must coordin
 
 | Area | Intended behavior | Status |
 |---|---|---|
+| API foundation | FastAPI application, health endpoint, interactive docs | Implemented (initial) |
 | Order lifecycle | Create orders and validate state transitions | Planned |
 | Rider presence | Record location and detect stale/offline riders | Planned |
 | Dispatch | Rank eligible riders and issue time-limited offers | Planned |
@@ -54,7 +55,7 @@ The initial design uses a modular FastAPI application with PostgreSQL as the dur
             |
             +------ Support tools / optional local LLM
 
-This is an evolving design, not a claim that every component is already implemented. See docs/architecture.md for the current decisions and open questions.
+This is an evolving design, not a claim that every component is already implemented. See [docs/architecture.md](docs/architecture.md) for the current decisions and open questions.
 
 ## Technology choices
 
@@ -70,7 +71,34 @@ The stack may be adjusted when implementation evidence shows a better trade-off.
 
 ## Getting started
 
-The local development setup is being established. Once the first runnable API milestone is complete, setup commands and environment variables will be documented here.
+Requires Python 3.11 or newer.
+
+```powershell
+# Clone the repository
+git clone https://github.com/SanjanaReddySangam/tomato-live.git
+cd tomato-live
+
+# Create and activate a virtual environment (Windows PowerShell)
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# Install the project and development tools
+python -m pip install -e ".[dev]"
+
+# Run the API
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000/docs for the interactive API documentation and http://127.0.0.1:8000/health for the health endpoint.
+
+Run automated checks:
+
+```powershell
+pytest
+ruff check .
+```
+
+The initial API is intentionally small. Database, Redis, and worker services will be introduced in later milestones with their own setup instructions.
 
 ## Engineering principles
 
@@ -90,6 +118,8 @@ The local development setup is being established. Once the first runnable API mi
 6. Payment webhook verification and reliability tests.
 7. Grounded support assistant.
 8. Load simulation, benchmarks, and deployment.
+
+Track the next implementation milestone in [Issue #1](https://github.com/SanjanaReddySangam/tomato-live/issues/1).
 
 ## Learning notes
 
