@@ -6,7 +6,7 @@
 
 ## Context
 
-Tomato Live is intended to demonstrate production-relevant distributed-systems engineering: independent service ownership, explicit network contracts, asynchronous events, resilience, and observable failure handling. A modular monolith would be simpler to operate, but it would not provide the service-boundary and distributed-communication learning goals selected for this project.
+Tomato Live is designed to demonstrate distributed-systems engineering through independent service ownership, explicit network contracts, asynchronous events, resilience, and observable failure handling. A modular monolith would be simpler to operate, but the target system requires independently deployable business capabilities and distributed communication.
 
 ## Decision
 
@@ -20,5 +20,6 @@ The existing FastAPI code remains a tested starting point for the Order Service.
 - Each service owns its data; cross-service joins and shared-table coupling are prohibited.
 - Network failures, timeouts, retries, duplicate messages, eventual consistency, and observability become first-class concerns.
 - Local development and deployment are more complex and require container orchestration and a message broker.
-- We will keep the initial service count limited and justify each boundary by business capability rather than creating services for every small function.
+- The initial service count will remain limited, with each boundary justified by a distinct business capability.
 - Distributed transactions will be avoided; workflows will use explicit states and compensating actions where necessary.
+```
