@@ -8,7 +8,7 @@ Tomato Live is an engineering portfolio project exploring the backend systems be
 
 ## Why this project?
 
-A delivery platform must coordinate multiple actors whose actions can happen concurrently and whose network connections can fail. Tomato Live is designed to study:
+A delivery platform must coordinate multiple actors whose actions can happen concurrently and whose network connections can fail. Tomato Live is designed to address:
 
 - Correct state transitions and idempotent APIs.
 - Concurrency-safe rider assignment and expiring offers.
@@ -58,7 +58,7 @@ Requires Python 3.11 or newer. The current starter API runs from the repository 
 git clone https://github.com/SanjanaReddySangam/tomato-live.git
 cd tomato-live
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install -e ".[dev]"
 python -m pytest -v
 uvicorn app.main:app --reload
@@ -85,7 +85,4 @@ Open http://127.0.0.1:8000/docs for interactive API documentation and http://127
 6. Add Tracking and Payment services.
 7. Add grounded Support service.
 8. Build load simulation, benchmarks, observability, and deployment.
-
-## Learning notes
-
-This project is also a structured learning exercise. Concepts, trade-offs, and interview explanations will be documented alongside the code so design decisions can be explained and defended.
+```
